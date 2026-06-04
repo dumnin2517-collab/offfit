@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfficeMove — ออกกำลังกาย แก้ออฟฟิศซินโดรม</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --surface: #111827;
+      --card: #1a2235;
+      --accent: #00e5a0;
+      --accent2: #ff6b35;
+      --accent3: #7c6dfa;
+      --text: #e8edf5;
+      --muted: #7a8599;
+      --border: rgba(0,229,160,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* GRID BG */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ====== NAV ====== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--text); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .blob1 {
+      width: 500px; height: 500px;
+      background: rgba(0,229,160,0.12);
+      top: -100px; right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .blob2 {
+      width: 300px; height: 300px;
+      background: rgba(124,109,250,0.1);
+      bottom: 100px; left: 200px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      max-width: 700px;
+      z-index: 2;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,229,160,0.1);
+      border: 1px solid rgba(0,229,160,0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .hero h1 {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0f1e;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: #00ffb3;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,229,160,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.9rem 2rem;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .stat-num {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* floating body illustration */
+    .hero-illustration {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .body-svg {
+      width: 300px;
+      opacity: 0.9;
+    }
+
+    /* ====== SECTION BASE ====== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 3rem;
+    }
+
+    .section-label {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ====== SYMPTOMS ====== */
+    #symptoms { background: var(--surface); }
+
+    .symptoms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .symptom-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .symptom-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,229,160,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .symptom-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,229,160,0.4);
+      box-shadow: 0 12px 40px rgba(0,229,160,0.1);
+    }
+
+    .symptom-card:hover::before { opacity: 1; }
+
+    .symptom-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .symptom-title {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .symptom-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ====== EXERCISES ====== */
+    #exercises { background: var(--bg); }
+
+    .exercises-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: var(--accent);
+      color: #0a0f1e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .exercise-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      border-color: rgba(0,229,160,0.35);
+    }
+
+    .exercise-visual {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-visual-neck { background: linear-gradient(135deg, #1a2f2a, #112620); }
+    .exercise-visual-shoulder { background: linear-gradient(135deg, #1a1a2f, #11112a); }
+    .exercise-visual-back { background: linear-gradient(135deg, #2f1a1a, #2a1111); }
+    .exercise-visual-wrist { background: linear-gradient(135deg, #1a2a1a, #112011); }
+    .exercise-visual-eye { background: linear-gradient(135deg, #1a1a2f, #0a0a1f); }
+    .exercise-visual-full { background: linear-gradient(135deg, #2a1a2f, #1a0a20); }
+
+    .ex-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 50px;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    .exercise-body {
+      padding: 1.5rem;
+    }
+
+    .ex-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .ex-area {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .ex-diff {
+      display: flex;
+      gap: 3px;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot.fill { background: var(--accent); }
+    .dot.empty { background: rgba(0,229,160,0.2); }
+
+    .exercise-name {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .exercise-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .exercise-steps {
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      min-width: 22px; height: 22px;
+      background: rgba(0,229,160,0.15);
+      border: 1px solid rgba(0,229,160,0.3);
+      color: var(--accent);
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .ex-timer {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      padding: 0.6rem 1rem;
+      background: rgba(0,229,160,0.07);
+      border: 1px solid rgba(0,229,160,0.15);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    /* ====== SCHEDULE ====== */
+    #schedule { background: var(--surface); }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .schedule-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.25s;
+    }
+
+    .schedule-block:hover {
+      border-color: rgba(0,229,160,0.4);
+      transform: scale(1.03);
+    }
+
+    .schedule-block.featured {
+      border-color: rgba(0,229,160,0.5);
+      background: linear-gradient(135deg, rgba(0,229,160,0.08), var(--card));
+    }
+
+    .sch-time {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .sch-title {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sch-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .sch-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+
+    /* ====== TIPS ====== */
+    #tips { background: var(--bg); }
+
+    .tips-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .tip-big {
+      background: linear-gradient(135deg, rgba(0,229,160,0.08), rgba(0,229,160,0.03));
+      border: 1px solid rgba(0,229,160,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tip-big .tip-icon { font-size: 3rem; }
+
+    .tip-big h3 {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .tip-big p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .tips-small {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tip-small {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      transition: all 0.25s;
+    }
+
+    .tip-small:hover {
+      border-color: rgba(0,229,160,0.3);
+      transform: translateX(6px);
+    }
+
+    .tip-icon-sm { font-size: 1.6rem; flex-shrink: 0; }
+
+    .tip-small h4 {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .tip-small p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ====== TIMER ====== */
+    #timer { background: var(--surface); }
+
+    .timer-container {
+      max-width: 480px;
+      margin: 3.5rem auto 0;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 5rem;
+      color: var(--accent);
+      letter-spacing: -2px;
+      margin: 2rem 0;
+      text-shadow: 0 0 40px rgba(0,229,160,0.4);
+      transition: all 0.3s;
+    }
+
+    .timer-display.running {
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { text-shadow: 0 0 40px rgba(0,229,160,0.4); }
+      50% { text-shadow: 0 0 70px rgba(0,229,160,0.8); }
+    }
+
+    .timer-ring {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+    }
+
+    .timer-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: rgba(0,229,160,0.1);
+      stroke-width: 8;
+    }
+
+    .timer-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-num {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--accent);
+      color: #0a0f1e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .timer-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .timer-btn.play {
+      background: var(--accent);
+      color: #0a0f1e;
+    }
+
+    .timer-btn.play:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,229,160,0.4);
+    }
+
+    .timer-btn.reset {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .timer-btn.reset:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* ====== CTA ====== */
+    .cta-section {
+      background: var(--bg);
+      text-align: center;
+      padding: 6rem 3rem;
+    }
+
+    .cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-inner p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+    }
+
+    footer .logo {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 0 1.5rem; }
+      .hero-illustration { display: none; }
+      .tips-layout { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Office<span>Move</span></div>
+  <ul class="nav-links">
+    <li><a href="#symptoms">อาการ</a></li>
+    <li><a href="#exercises">ท่าออกกำลังกาย</a></li>
+    <li><a href="#schedule">ตารางประจำวัน</a></li>
+    <li><a href="#tips">เคล็ดลับ</a></li>
+    <li><a href="#timer">ตั้งเวลา</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">🏃 ออฟฟิศซินโดรม</div>
+    <h1>
+      ร่างกายของคุณ<br />
+      <span class="highlight">ต้องการการเคลื่อนไหว</span>
+    </h1>
+    <p>
+      นั่งทำงานนานแค่ไหนแล้ว? ออฟฟิศซินโดรมไม่ใช่เรื่องเล็กน้อย
+      เริ่มต้นดูแลร่างกายด้วยท่าออกกำลังกายง่ายๆ ที่ทำได้ทุกที่ในออฟฟิศ
+      เพียง 10 นาทีต่อวัน
+    </p>
+    <div class="btn-group">
+      <a href="#exercises" class="btn-primary">ดูท่าออกกำลังกาย</a>
+      <a href="#schedule" class="btn-outline">ตารางประจำวัน</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">80%</div>
+        <div class="stat-label">ของคนทำงานออฟฟิศมีอาการ</div>
+      </div>
+      <div>
+        <div class="stat-num">10 นาที</div>
+        <div class="stat-label">ต่อวันก็เพียงพอ</div>
+      </div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">ท่าออกกำลังกาย</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG body illustration -->
+  <div class="hero-illustration">
+    <svg class="body-svg" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body outline -->
+      <ellipse cx="150" cy="80" rx="45" ry="55" fill="rgba(0,229,160,0.05)" stroke="rgba(0,229,160,0.3)" stroke-width="2"/>
+      <!-- Neck -->
+      <rect x="136" y="130" width="28" height="30" rx="6" fill="rgba(0,229,160,0.05)" stroke="rgba(0,229,160,0.2)" stroke-width="2"/>
+      <!-- Shoulders -->
+      <path d="M60 200 Q80 155 150 160 Q220 155 240 200" stroke="rgba(0,229,160,0.4)" stroke-width="3" fill="rgba(0,229,160,0.05)" stroke-linecap="round"/>
+      <!-- Torso -->
+      <rect x="90" y="160" width="120" height="140" rx="20" fill="rgba(0,229,160,0.05)" stroke="rgba(0,229,160,0.2)" stroke-width="2"/>
+      <!-- Arms -->
+      <path d="M90 175 L55 280 Q50 295 60 300" stroke="rgba(0,229,160,0.35)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M210 175 L245 280 Q250 295 240 300" stroke="rgba(0,229,160,0.35)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <!-- Legs -->
+      <path d="M130 300 L120 420 Q118 440 130 445" stroke="rgba(0,229,160,0.35)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M170 300 L180 420 Q182 440 170 445" stroke="rgba(0,229,160,0.35)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <!-- Spine indicator -->
+      <path d="M150 160 L150 300" stroke="rgba(255,107,53,0.6)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+      <!-- Pain spots -->
+      <circle cx="150" cy="130" r="8" fill="rgba(255,107,53,0.2)" stroke="rgba(255,107,53,0.6)" stroke-width="1.5">
+        <animate attributeName="r" values="8;12;8" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="100" cy="200" r="6" fill="rgba(255,107,53,0.2)" stroke="rgba(255,107,53,0.5)" stroke-width="1.5">
+        <animate attributeName="r" values="6;9;6" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="200" cy="200" r="6" fill="rgba(255,107,53,0.2)" stroke="rgba(255,107,53,0.5)" stroke-width="1.5">
+        <animate attributeName="r" values="6;9;6" dur="2.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="2.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="150" cy="250" r="7" fill="rgba(255,107,53,0.2)" stroke="rgba(255,107,53,0.55)" stroke-width="1.5">
+        <animate attributeName="r" values="7;11;7" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- labels -->
+      <text x="165" y="128" fill="rgba(255,107,53,0.9)" font-size="11" font-family="Kanit">คอ</text>
+      <text x="65" y="205" fill="rgba(255,107,53,0.9)" font-size="11" font-family="Kanit">บ่า</text>
+      <text x="208" y="205" fill="rgba(255,107,53,0.9)" font-size="11" font-family="Kanit">บ่า</text>
+      <text x="157" y="260" fill="rgba(255,107,53,0.9)" font-size="11" font-family="Kanit">หลัง</text>
+    </svg>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section id="symptoms">
+  <div class="section-label">🔍 อาการที่พบบ่อย</div>
+  <h2 class="section-title">คุณมีอาการเหล่านี้หรือไม่?</h2>
+  <p class="section-sub">ออฟฟิศซินโดรมเกิดจากการนั่งผิดท่า ขาดการเคลื่อนไหว และความเครียดสะสม</p>
+
+  <div class="symptoms-grid">
+    <div class="symptom-card">
+      <div class="symptom-icon">😫</div>
+      <div class="symptom-title">ปวดคอและบ่า</div>
+      <div class="symptom-desc">อาการปวดเกร็งบริเวณต้นคอ บ่า และไหล่ มักเกิดจากการก้มหน้ามองหน้าจอนานเกินไป</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">😣</div>
+      <div class="symptom-title">ปวดหลังส่วนล่าง</div>
+      <div class="symptom-desc">ความเจ็บปวดบริเวณบั้นเอวและหลังส่วนล่าง จากการนั่งผิดท่าเป็นเวลานาน</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">🤲</div>
+      <div class="symptom-title">ปวดข้อมือ / นิ้วล็อก</div>
+      <div class="symptom-desc">การพิมพ์และใช้เมาส์นานๆ ทำให้เส้นเอ็นอักเสบ เกิดอาการชาหรือล็อก</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">👁️</div>
+      <div class="symptom-title">ตาล้า / ปวดตา</div>
+      <div class="symptom-desc">การจ้องหน้าจอนานโดยไม่พัก ทำให้กล้ามเนื้อตาล้า ตาแห้ง และมองภาพไม่ชัด</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">🤕</div>
+      <div class="symptom-title">ปวดศีรษะ</div>
+      <div class="symptom-desc">ความเครียดและกล้ามเนื้อคอตึงส่งต่อมาเป็นอาการปวดศีรษะเรื้อรัง</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">🦵</div>
+      <div class="symptom-title">ปวดสะโพก / ขา</div>
+      <div class="symptom-desc">การนั่งนานทำให้กล้ามเนื้อสะโพกตึง เลือดไหลเวียนไม่สะดวก ขาชา</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">😴</div>
+      <div class="symptom-title">ล้าและง่วงนอน</div>
+      <div class="symptom-desc">ร่างกายขาดการเคลื่อนไหว ออกซิเจนและเลือดไหลเวียนน้อยลง รู้สึกอ่อนเพลีย</div>
+    </div>
+    <div class="symptom-card">
+      <div class="symptom-icon">😤</div>
+      <div class="symptom-title">เครียดสะสม</div>
+      <div class="symptom-desc">ความเครียดจากงานรวมกับร่างกายไม่สบาย ทำให้อารมณ์หงุดหงิด หดหู่</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISES -->
+<section id="exercises">
+  <div class="exercises-header">
+    <div>
+      <div class="section-label">💪 ท่าออกกำลังกาย</div>
+      <h2 class="section-title">เริ่มต้นวันนี้เลย</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active">ทั้งหมด</button>
+      <button class="filter-tab">คอ-บ่า</button>
+      <button class="filter-tab">หลัง</button>
+      <button class="filter-tab">ข้อมือ</button>
+    </div>
+  </div>
+
+  <div class="exercises-grid">
+
+    <!-- 1 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-neck">
+        🧘
+        <div class="ex-badge">30 วิ × 3</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">คอ</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">ยืดคอด้านข้าง</div>
+        <div class="exercise-desc">ช่วยคลายกล้ามเนื้อคอและบ่าที่ตึงจากการก้มมองหน้าจอ</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">นั่งตัวตรง มองตรงไปข้างหน้า</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">เอียงหัวไปทางขวา นำหูเข้าหาไหล่ช้าๆ</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">ค้างไว้ 30 วินาที สลับข้าง</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทำซ้ำ 3 รอบ ต่อข้าง</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-shoulder">
+        🙆
+        <div class="ex-badge">10 ครั้ง</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">บ่า-ไหล่</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">หมุนไหล่คลายเกร็ง</div>
+        <div class="exercise-desc">กระตุ้นการไหลเวียนเลือดบริเวณบ่าและไหล่ ลดความตึงเครียด</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">นั่งหรือยืน วางมือบนต้นขา</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">หมุนไหล่ไปข้างหน้า 10 รอบ</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">หมุนไหล่ไปข้างหลัง 10 รอบ</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทำ 2–3 เซ็ต / วัน</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-back">
+        🤸
+        <div class="ex-badge">20 วิ × 3</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">หลัง</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">ยืดหลังบนเก้าอี้</div>
+        <div class="exercise-desc">คลายหลังส่วนบนและกลาง เปิดหน้าอก แก้อาการหลังค่อม</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">นั่งขอบเก้าอี้ ประสานมือไว้หลังศีรษะ</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">แอ่นหลังช้าๆ ให้หลังโค้งพาดพนักเก้าอี้</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">หายใจเข้าลึกๆ ค้างไว้ 20 วินาที</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทำ 3 รอบ พักครั้งละ 10 วิ</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-wrist">
+        👐
+        <div class="ex-badge">15 วิ × 4</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">ข้อมือ</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">ยืดข้อมือป้องกันนิ้วล็อก</div>
+        <div class="exercise-desc">บรรเทาและป้องกันอาการปวดข้อมือจากการพิมพ์งานนานๆ</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">ยื่นแขนตรงไปข้างหน้า</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">ใช้มืออีกข้างกดนิ้วลงช้าๆ ยืดด้านบน</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">กดนิ้วขึ้นช้าๆ ยืดด้านล่าง สลับข้าง</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทุก 1 ชั่วโมง ที่ใช้คีย์บอร์ด</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-eye">
+        👀
+        <div class="ex-badge">20-20-20</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">ดวงตา</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">กฎ 20-20-20 พักดวงตา</div>
+        <div class="exercise-desc">เทคนิคง่ายๆ ลดอาการตาล้าและปวดตาจากหน้าจอ</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">ทุก 20 นาที หยุดมองหน้าจอ</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">มองวัตถุที่อยู่ห่าง 20 ฟุต (~6 เมตร)</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">นาน 20 วินาที แล้วกะพริบตาช้าๆ</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทุก 20 นาที ตลอดวันทำงาน</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="exercise-card">
+      <div class="exercise-visual exercise-visual-full">
+        🚶
+        <div class="ex-badge">5 นาที</div>
+      </div>
+      <div class="exercise-body">
+        <div class="ex-meta">
+          <span class="ex-area">ทั้งร่างกาย</span>
+          <div class="ex-diff">
+            <div class="dot fill"></div>
+            <div class="dot fill"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+        <div class="exercise-name">เดินเร็ว + ยืดตัว</div>
+        <div class="exercise-desc">กระตุ้นการไหลเวียนเลือดทั้งร่างกาย ลดอาการง่วงและเพิ่มสมาธิ</div>
+        <div class="exercise-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">ลุกจากเก้าอี้ เดินเร็วรอบออฟฟิศ 3 นาที</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">ยืนตัวตรง ยืดแขนขึ้นเหนือหัว สุดๆ</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">โน้มตัวลงแตะปลายเท้าช้าๆ ค้าง 10 วิ</div>
+          </div>
+        </div>
+        <div class="ex-timer">⏱️ ทุก 1–2 ชั่วโมง ลุกเดินครั้ง</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-label">📅 ตารางประจำวัน</div>
+  <h2 class="section-title">แผนดูแลร่างกาย 1 วันทำงาน</h2>
+  <p class="section-sub">ทำตามตารางนี้ทุกวัน เพียง 10–15 นาที คุณจะรู้สึกดีขึ้นอย่างเห็นได้ชัด</p>
+
+  <div class="schedule-grid">
+    <div class="schedule-block featured">
+      <div class="sch-time">08:30</div>
+      <div class="sch-icon">🌅</div>
+      <div class="sch-title">เริ่มต้นวัน</div>
+      <div class="sch-desc">ยืดคอ-บ่า 5 นาที หมุนไหล่ ก่อนเปิดคอม</div>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">10:00</div>
+      <div class="sch-icon">👀</div>
+      <div class="sch-title">พักตา</div>
+      <div class="sch-desc">กฎ 20-20-20 พร้อมยืดข้อมือ 2 นาที</div>
+    </div>
+    <div class="schedule-block featured">
+      <div class="sch-time">12:00</div>
+      <div class="sch-icon">🚶</div>
+      <div class="sch-title">พักเที่ยง</div>
+      <div class="sch-desc">เดินหลังกินข้าว 10 นาที ยืดหลัง</div>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">14:00</div>
+      <div class="sch-icon">🤸</div>
+      <div class="sch-title">ยืดหลัง</div>
+      <div class="sch-desc">ยืดหลังบนเก้าอี้ คลายหลังส่วนล่าง</div>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">15:30</div>
+      <div class="sch-icon">💧</div>
+      <div class="sch-title">ดื่มน้ำ</div>
+      <div class="sch-desc">ลุกเติมน้ำ ยืน-เดิน ไม่นั่งติดที่</div>
+    </div>
+    <div class="schedule-block featured">
+      <div class="sch-time">17:30</div>
+      <div class="sch-icon">🧘</div>
+      <div class="sch-title">ปิดวัน</div>
+      <div class="sch-desc">ยืดกล้ามเนื้อ 5 นาที ก่อนกลับบ้าน</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-label">💡 เคล็ดลับ</div>
+  <h2 class="section-title">นิสัยดีๆ ที่ควรเริ่มวันนี้</h2>
+
+  <div class="tips-layout">
+    <div class="tip-big">
+      <div class="tip-icon">🪑</div>
+      <h3>จัดท่านั่งให้ถูกต้อง</h3>
+      <p>
+        การนั่งถูกท่าคือการป้องกันที่ดีที่สุด ปรับเก้าอี้ให้เท้าสัมผัสพื้น
+        หัวเข่าเป็นมุม 90° หลังตรง ไหล่ผ่อนคลาย
+        จอคอมพิวเตอร์ควรอยู่ระดับสายตาหรือต่ำกว่าเล็กน้อย ห่างจากตา 50–70 ซม.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.5rem;">
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.88rem; color:var(--muted);">
+          <span style="color:var(--accent)">✓</span> เท้าวางราบบนพื้น
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.88rem; color:var(--muted);">
+          <span style="color:var(--accent)">✓</span> ข้อศอกงอ 90° เมื่อพิมพ์
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.88rem; color:var(--muted);">
+          <span style="color:var(--accent)">✓</span> หน้าจออยู่ระดับตาหรือต่ำกว่า
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.88rem; color:var(--muted);">
+          <span style="color:var(--accent)">✓</span> หลังพิงพนักเก้าอี้อย่างนุ่มนวล
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-small">
+      <div class="tip-small">
+        <div class="tip-icon-sm">⏰</div>
+        <div>
+          <h4>ตั้งการแจ้งเตือน</h4>
+          <p>ตั้งนาฬิกาทุก 50–60 นาที เตือนให้ลุกขึ้นเดินหรือยืดกล้ามเนื้อสั้นๆ</p>
+        </div>
+      </div>
+      <div class="tip-small">
+        <div class="tip-icon-sm">💧</div>
+        <div>
+          <h4>ดื่มน้ำให้เพียงพอ</h4>
+          <p>ดื่มน้ำ 6–8 แก้วต่อวัน การลุกไปเติมน้ำยังช่วยให้ร่างกายได้เคลื่อนไหว</p>
+        </div>
+      </div>
+      <div class="tip-small">
+        <div class="tip-icon-sm">🌿</div>
+        <div>
+          <h4>Standing Desk หรือนั่งสลับยืน</h4>
+          <p>ลองใช้โต๊ะยืน หรือสลับนั่ง-ยืนทุกชั่วโมง ลดแรงกดทับต่อกระดูกสันหลัง</p>
+        </div>
+      </div>
+      <div class="tip-small">
+        <div class="tip-icon-sm">🌙</div>
+        <div>
+          <h4>นอนหลับให้เพียงพอ</h4>
+          <p>การนอน 7–8 ชั่วโมง ช่วยให้กล้ามเนื้อฟื้นตัว ลดอาการปวดเรื้อรัง</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMER -->
+<section id="timer">
+  <div style="text-align:center;">
+    <div class="section-label">⏱️ ตั้งเวลา</div>
+    <h2 class="section-title">ตั้งเวลาออกกำลังกาย</h2>
+    <p class="section-sub" style="margin: 0 auto;">ใช้ตัวตั้งเวลานี้ช่วยควบคุมระยะเวลาในการยืดกล้ามเนื้อ</p>
+  </div>
+
+  <div class="timer-container">
+    <div class="timer-presets">
+      <button class="preset-btn active" data-seconds="20">20 วิ</button>
+      <button class="preset-btn" data-seconds="30">30 วิ</button>
+      <button class="preset-btn" data-seconds="60">1 นาที</button>
+      <button class="preset-btn" data-seconds="300">5 นาที</button>
+      <button class="preset-btn" data-seconds="600">10 นาที</button>
+    </div>
+
+    <div class="timer-ring">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle class="timer-ring-bg" cx="100" cy="100" r="90"/>
+        <circle class="timer-ring-fill" id="ringFill" cx="100" cy="100" r="90"/>
+      </svg>
+      <div class="timer-center">
+        <div class="timer-num" id="timerDisplay">20</div>
+        <div class="timer-label">วินาที</div>
+      </div>
+    </div>
+
+    <div class="timer-controls">
+      <button class="timer-btn reset" id="resetBtn" title="รีเซ็ต">↺</button>
+      <button class="timer-btn play" id="playBtn" title="เล่น/หยุด">▶</button>
+    </div>
+
+    <div id="timerMsg" style="margin-top:1.5rem; font-family:'Kanit',sans-serif; font-size:1rem; color:var(--muted); min-height:1.5em;"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2>เริ่มต้นดูแลร่างกาย<br /><span style="color:var(--accent)">ตั้งแต่วันนี้เลย</span></h2>
+    <p>ออฟฟิศซินโดรมรักษาได้และป้องกันได้ เพียงแค่ใส่ใจร่างกายสักเล็กน้อยทุกวัน สุขภาพที่ดีจะตามมาเอง</p>
+    <div class="btn-group" style="justify-content:center;">
+      <a href="#exercises" class="btn-primary">เริ่มออกกำลังกายเลย</a>
+      <a href="#timer" class="btn-outline">ตั้งเวลา</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">OfficeMove</div>
+  <p>💚 ดูแลร่างกายของคุณทุกวัน ห่างไกลออฟฟิศซินโดรม</p>
+</footer>
+
+<script>
+  // Filter tabs (visual only)
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Timer logic
+  let totalSeconds = 20;
+  let remaining = 20;
+  let running = false;
+  let interval = null;
+  const circumference = 2 * Math.PI * 90; // 565.48
+
+  const display = document.getElementById('timerDisplay');
+  const ring = document.getElementById('ringFill');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const msgEl = document.getElementById('timerMsg');
+
+  ring.style.strokeDasharray = circumference;
+  ring.style.strokeDashoffset = 0;
+
+  function updateDisplay() {
+    display.textContent = remaining;
+    const progress = remaining / totalSeconds;
+    ring.style.strokeDashoffset = circumference * (1 - progress);
+
+    const label = document.querySelector('.timer-label');
+    label.textContent = remaining >= 60 ? 'นาที' : 'วินาที';
+    if (remaining >= 60) {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      display.textContent = s === 0 ? m : `${m}:${String(s).padStart(2,'0')}`;
+    }
+  }
+
+  function tick() {
+    if (remaining <= 0) {
+      clearInterval(interval);
+      running = false;
+      playBtn.textContent = '▶';
+      display.classList.remove('running');
+      msgEl.textContent = '✅ หมดเวลา! พักสักครู่แล้วทำซ้ำ';
+      msgEl.style.color = 'var(--accent)';
+      return;
+    }
+    remaining--;
+    updateDisplay();
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (running) {
+      clearInterval(interval);
+      running = false;
+      playBtn.textContent = '▶';
+      display.classList.remove('running');
+      msgEl.textContent = '⏸ หยุดชั่วคราว';
+      msgEl.style.color = 'var(--muted)';
+    } else {
+      if (remaining <= 0) remaining = totalSeconds;
+      interval = setInterval(tick, 1000);
+      running = true;
+      playBtn.textContent = '⏸';
+      display.classList.add('running');
+      msgEl.textContent = '🏃 กำลังนับเวลา... ยืดกล้ามเนื้อได้เลย!';
+      msgEl.style.color = 'var(--muted)';
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    clearInterval(interval);
+    running = false;
+    remaining = totalSeconds;
+    playBtn.textContent = '▶';
+    display.classList.remove('running');
+    msgEl.textContent = '';
+    updateDisplay();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      clearInterval(interval);
+      running = false;
+      playBtn.textContent = '▶';
+      display.classList.remove('running');
+      totalSeconds = parseInt(btn.dataset.seconds);
+      remaining = totalSeconds;
+      msgEl.textContent = '';
+      updateDisplay();
+    });
+  });
+
+  updateDisplay();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.symptom-card, .exercise-card, .schedule-block, .tip-small, .tip-big').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
